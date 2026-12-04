@@ -1,1135 +1,837 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sajad Hussain Wadoo - Staff Software Engineer</title>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --secondary: #8b5cf6;
-            --dark: #1e293b;
-            --dark-light: #334155;
-            --light: #f8fafc;
-            --text: #64748b;
-            --text-dark: #0f172a;
-            --accent: #06b6d4;
-            --success: #10b981;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            background: var(--light);
-            overflow-x: hidden;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-            z-index: 1000;
-            transition: all 0.3s ease;
-        }
-
-        nav.scrolled {
-            padding: 0.5rem 0;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 500;
-            transition: color 0.3s;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--primary);
-            transition: width 0.3s;
-        }
-
-        .nav-links a:hover::after,
-        .nav-links a.active::after {
-            width: 100%;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .cta-button {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: transform 0.3s, box-shadow 0.3s;
-            border: none;
-            cursor: pointer;
-        }
-
-        .cta-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.3);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            position: relative;
-            overflow: hidden;
-            padding-top: 80px;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
-            background-size: 50px 50px;
-            animation: move 20s linear infinite;
-        }
-
-        @keyframes move {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(50px, 50px); }
-        }
-
-        .hero-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-            text-align: center;
-            color: white;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s ease;
-        }
-
-        .hero .subtitle {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            opacity: 0.9;
-            animation: fadeInUp 1s ease 0.2s both;
-        }
-
-        .hero .tagline {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            opacity: 0.8;
-            animation: fadeInUp 1s ease 0.4s both;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            animation: fadeInUp 1s ease 0.6s both;
-        }
-
-        .btn-primary {
-            background: white;
-            color: var(--primary);
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: 2px solid white;
-        }
-
-        .btn-primary:hover {
-            background: transparent;
-            color: white;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            border: 2px solid white;
-        }
-
-        .btn-secondary:hover {
-            background: white;
-            color: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Section Styles */
-        section {
-            padding: 5rem 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            color: var(--text-dark);
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            border-radius: 2px;
-        }
-
-        /* About Section */
-        .about {
-            background: white;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .about-text {
-            font-size: 1.1rem;
-            color: var(--text);
-            line-height: 1.8;
-        }
-
-        .about-highlights {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-        }
-
-        .highlight-card {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 2rem;
-            border-radius: 15px;
-            text-align: center;
-            transition: transform 0.3s;
-        }
-
-        .highlight-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .highlight-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .highlight-label {
-            font-size: 1rem;
-            opacity: 0.9;
-        }
-
-        /* Experience Section */
-        .experience {
-            background: var(--light);
-        }
-
-        .timeline {
-            position: relative;
-            padding: 2rem 0;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: linear-gradient(180deg, var(--primary), var(--secondary));
-            transform: translateX(-50%);
-        }
-
-        .timeline-item {
-            display: flex;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-
-        .timeline-item:nth-child(odd) {
-            flex-direction: row;
-        }
-
-        .timeline-item:nth-child(even) {
-            flex-direction: row-reverse;
-        }
-
-        .timeline-content {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-            width: 45%;
-            position: relative;
-            transition: transform 0.3s;
-        }
-
-        .timeline-content:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .timeline-item:nth-child(odd) .timeline-content::after {
-            content: '';
-            position: absolute;
-            right: -15px;
-            top: 30px;
-            width: 0;
-            height: 0;
-            border-top: 15px solid transparent;
-            border-bottom: 15px solid transparent;
-            border-left: 15px solid white;
-        }
-
-        .timeline-item:nth-child(even) .timeline-content::after {
-            content: '';
-            position: absolute;
-            left: -15px;
-            top: 30px;
-            width: 0;
-            height: 0;
-            border-top: 15px solid transparent;
-            border-bottom: 15px solid transparent;
-            border-right: 15px solid white;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: 50%;
-            top: 30px;
-            transform: translateX(-50%);
-            width: 20px;
-            height: 20px;
-            background: var(--primary);
-            border: 4px solid white;
-            border-radius: 50%;
-            box-shadow: 0 0 0 4px var(--primary);
-            z-index: 2;
-        }
-
-        .timeline-date {
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-title {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-dark);
-        }
-
-        .timeline-company {
-            color: var(--text);
-            margin-bottom: 1rem;
-        }
-
-        .timeline-description {
-            color: var(--text);
-            line-height: 1.8;
-        }
-
-        .timeline-description ul {
-            margin-top: 1rem;
-            padding-left: 1.5rem;
-        }
-
-        .timeline-description li {
-            margin-bottom: 0.5rem;
-        }
-
-        /* Skills Section */
-        .skills {
-            background: white;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-category {
-            background: var(--light);
-            padding: 2rem;
-            border-radius: 15px;
-            transition: transform 0.3s;
-        }
-
-        .skill-category:hover {
-            transform: translateY(-5px);
-        }
-
-        .skill-category h3 {
-            color: var(--primary);
-            margin-bottom: 1rem;
-            font-size: 1.3rem;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-
-        .skill-tag {
-            background: white;
-            color: var(--text-dark);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            border: 2px solid var(--primary);
-            transition: all 0.3s;
-        }
-
-        .skill-tag:hover {
-            background: var(--primary);
-            color: white;
-            transform: scale(1.05);
-        }
-
-        /* Projects Section */
-        .projects {
-            background: var(--light);
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-        }
-
-        .project-header {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 2rem;
-        }
-
-        .project-title {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-body {
-            padding: 2rem;
-        }
-
-        .project-description {
-            color: var(--text);
-            line-height: 1.8;
-            margin-bottom: 1rem;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .tech-tag {
-            background: var(--light);
-            color: var(--primary);
-            padding: 0.3rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.85rem;
-            font-weight: 500;
-        }
-
-        /* Impact Section */
-        .impact {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-        }
-
-        .impact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .impact-card {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 2rem;
-            border-radius: 15px;
-            text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: transform 0.3s;
-        }
-
-        .impact-card:hover {
-            transform: translateY(-5px);
-            background: rgba(255, 255, 255, 0.15);
-        }
-
-        .impact-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-
-        .impact-title {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .impact-description {
-            opacity: 0.9;
-            line-height: 1.6;
-        }
-
-        /* Contact Section */
-        .contact {
-            background: white;
-        }
-
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .contact-info {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1.5rem;
-            background: var(--light);
-            border-radius: 10px;
-            transition: transform 0.3s;
-        }
-
-        .contact-item:hover {
-            transform: translateX(10px);
-        }
-
-        .contact-icon {
-            font-size: 2rem;
-            color: var(--primary);
-        }
-
-        .contact-details h3 {
-            margin-bottom: 0.3rem;
-            color: var(--text-dark);
-        }
-
-        .contact-details p {
-            color: var(--text);
-        }
-
-        .contact-form {
-            background: var(--light);
-            padding: 2rem;
-            border-radius: 15px;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            color: var(--text-dark);
-            font-weight: 500;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 1rem;
-            transition: border-color 0.3s;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-
-        .form-group textarea {
-            resize: vertical;
-            min-height: 120px;
-        }
-
-        /* Footer */
-        footer {
-            background: var(--dark);
-            color: white;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .social-link {
-            color: white;
-            font-size: 1.5rem;
-            transition: transform 0.3s, color 0.3s;
-            text-decoration: none;
-        }
-
-        .social-link:hover {
-            transform: translateY(-3px);
-            color: var(--primary);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero .subtitle {
-                font-size: 1.2rem;
-            }
-
-            .about-content,
-            .contact-content {
-                grid-template-columns: 1fr;
-            }
-
-            .timeline::before {
-                left: 20px;
-            }
-
-            .timeline-item {
-                flex-direction: row !important;
-            }
-
-            .timeline-content {
-                width: calc(100% - 60px);
-                margin-left: 60px;
-            }
-
-            .timeline-content::after {
-                left: -15px !important;
-                right: auto !important;
-                border-right: 15px solid white !important;
-                border-left: none !important;
-            }
-
-            .timeline-dot {
-                left: 20px;
-            }
-
-            .about-highlights {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d12">
+<meta name="description" content="Sajad Hussain Wadoo — Principal Software Engineer working across applied AI, agentic systems and enterprise architecture.">
+<title>Sajad Hussain Wadoo — Principal Software Engineer | Applied AI & Platform Architecture</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090d12;--panel:#10171e;--panel2:#151f28;--line:#26333c;--ink:#e8eee9;--muted:#91a09d;--acid:#c6f277;--cyan:#78d7c6;--mono:'DM Mono',monospace;--sans:'Manrope',sans-serif;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.17;background-image:linear-gradient(#33414a33 1px,transparent 1px),linear-gradient(90deg,#33414a33 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+.topbar{height:72px;border-bottom:1px solid #ffffff13;position:sticky;top:0;z-index:30;background:#090d12eF;backdrop-filter:blur(18px)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.wordmark{font:500 14px var(--mono);letter-spacing:.08em}.wordmark span{color:var(--acid)}.navlinks{display:flex;gap:27px;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.navlinks a:hover{color:var(--acid)}.navright{display:flex;align-items:center;gap:12px}.status{font:10px var(--mono);color:var(--acid);display:flex;align-items:center;gap:8px}.pulse{width:6px;height:6px;border-radius:50%;background:var(--acid);box-shadow:0 0 12px var(--acid);animation:pulse 2s infinite}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px var(--acid)}}
+.hero{min-height:670px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:90px 0 82px}.eyebrow{font:10px var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--acid)}h1{font-size:clamp(48px,6.5vw,83px);line-height:.99;letter-spacing:-.075em;margin:22px 0 25px;font-weight:700}.hollow{color:transparent;-webkit-text-stroke:1px #dce9dd}.hero-copy{font-size:17px;line-height:1.8;color:#aebbb6;max-width:620px}.hero-copy strong{color:var(--ink);font-weight:600}.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid #3a494d;border-radius:3px;font:11px var(--mono);letter-spacing:.04em;transition:.2s}.btn:hover{border-color:var(--acid);color:var(--acid);transform:translateY(-2px)}.btn.primary{background:var(--acid);color:#0a100b;border-color:var(--acid);font-weight:500}.btn.primary:hover{background:#d8ff96;color:#0a100b}.microline{margin-top:26px;color:#70807c;font:10px var(--mono);letter-spacing:.08em}
+.agent-stage{min-height:430px;position:relative;display:grid;place-items:center}.orbit{position:absolute;border:1px solid #9dcf9c26;border-radius:50%;width:360px;height:360px;animation:rotate 38s linear infinite}.orbit.two{width:270px;height:270px;border-style:dashed;animation-direction:reverse;animation-duration:29s}.orbit:before,.orbit:after{content:"";position:absolute;width:7px;height:7px;background:var(--acid);border-radius:50%;box-shadow:0 0 14px #c6f27788}.orbit:before{top:47px;left:48px}.orbit:after{right:15px;bottom:110px;width:4px;height:4px;background:var(--cyan)}@keyframes rotate{to{transform:rotate(360deg)}}
+.core{width:178px;height:178px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 35% 30%,#263d38,#111b1b 64%,#0b1114);border:1px solid #b8e98c55;box-shadow:0 0 70px #a6e77a13,inset 0 0 35px #8fca6d12}.core:before{content:"";position:absolute;inset:12px;border:1px solid #b8e98c28;border-radius:50%}.coremark{font:24px var(--mono);color:var(--acid);letter-spacing:-.1em}.corelabel{position:absolute;bottom:42px;font:8px var(--mono);letter-spacing:.2em;color:#9eaaa1}.node{position:absolute;background:#101a1c;border:1px solid #3a5148;padding:8px 11px;font:9px var(--mono);color:#c3d0c8;letter-spacing:.04em;box-shadow:0 8px 30px #0005}.node i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--cyan);margin-right:7px}.n1{top:50px;left:4%}.n2{top:105px;right:0}.n3{bottom:76px;left:0}.n4{bottom:35px;right:7%}.stage-caption{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font:9px var(--mono);color:#70827b;letter-spacing:.15em;white-space:nowrap}
+.section{padding:88px 0;border-top:1px solid #ffffff13}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}.sectionhead h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.06em;margin:10px 0 0}.sectiondesc{max-width:460px;color:var(--muted);font-size:13px;margin:0}.index{font:10px var(--mono);color:var(--cyan);letter-spacing:.12em}
+.signalbar{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);margin-bottom:18px}.signal{padding:21px 23px;border-right:1px solid var(--line)}.signal:last-child{border:0}.signal strong{display:block;color:var(--acid);font-size:26px;letter-spacing:-.06em}.signal span{font:9px var(--mono);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.workgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.work{border:1px solid var(--line);background:linear-gradient(145deg,#111a20,#0c1218);padding:24px;min-height:235px;position:relative;overflow:hidden;transition:.25s}.work:hover{border-color:#8cbf75;transform:translateY(-3px)}.work:after{content:"↗";position:absolute;right:22px;top:18px;color:#53635c;font:18px var(--mono)}.work h3{font-size:20px;letter-spacing:-.04em;margin:14px 0 9px}.work p{color:var(--muted);font-size:13px;max-width:490px;margin:0}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}.chip{font:9px var(--mono);border:1px solid #33443d;padding:4px 7px;color:#b9c9be}.worknum{font:10px var(--mono);color:var(--acid)}
+.metricnote{font:10px var(--mono);color:#788983;margin-top:12px}
+.skillsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.skill{border:1px solid var(--line);padding:19px;background:#0e151b}.skillhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.skill h3{font-size:13px;margin:0}.skill small{font:9px var(--mono);color:var(--acid)}.skill p{font-size:12px;color:var(--muted);margin:0}
+.experience{display:grid;grid-template-columns:230px 1fr;gap:65px}.expintro{position:sticky;top:110px;align-self:start}.expintro p{color:var(--muted);font-size:13px}.timeline{border-left:1px solid #34453e;padding-left:26px}.job{position:relative;padding:0 0 31px}.job:before{content:"";position:absolute;left:-31px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--acid);box-shadow:0 0 0 4px #c6f27718}.jobtop{display:flex;justify-content:space-between;gap:15px}.job h3{margin:0;font-size:18px;letter-spacing:-.03em}.date{font:10px var(--mono);color:var(--cyan);white-space:nowrap}.company{font-size:12px;color:#8f9e97;margin:3px 0 10px}.job ul{padding-left:17px;margin:0;color:#aebbb4;font-size:12px}.job li{padding:3px 0}
+.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:55px}.aboutgrid p{color:#aebbb4;font-size:14px;margin:0 0 13px}.principles{border-top:1px solid var(--line)}.principle{padding:13px 0;border-bottom:1px solid var(--line);display:flex;gap:18px;font-size:12px}.principle b{font:10px var(--mono);color:var(--acid)}
+.contact{border:1px solid #607a55;background:radial-gradient(ellipse at 90% 0%,#263b2a,#101a1c 60%);padding:38px;display:flex;align-items:center;justify-content:space-between;gap:30px}.contact h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.06em;line-height:1.05;margin:10px 0}.contact p{color:var(--muted);font-size:13px;max-width:550px}.contactlinks{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font:10px var(--mono);color:var(--cyan)}footer{padding:25px 0 40px;display:flex;justify-content:space-between;color:#64736e;font:9px var(--mono);letter-spacing:.07em}
+.reveal{opacity:0;transform:translateY(15px);transition:opacity .65s ease,transform .65s ease}.reveal.in{opacity:1;transform:none}.cursor{display:inline-block;width:7px;height:1em;background:var(--acid);vertical-align:-.12em;animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:70px 0}.agent-stage{min-height:390px}.experience{grid-template-columns:1fr;gap:25px}.expintro{position:static}.skillsgrid{grid-template-columns:repeat(2,1fr)}.sectionhead{display:block}.sectiondesc{margin-top:12px}.contact{display:block}.contact .btn{margin-top:15px}}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}.navlinks{gap:13px;font-size:9px}.navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}.status{display:none}.hero{padding:62px 0}.hero-copy{font-size:15px}.agent-stage{transform:scale(.88);margin:-15px -25px}.section{padding:65px 0}.signalbar{grid-template-columns:1fr}.signal{border-right:0;border-bottom:1px solid var(--line)}.signal:last-child{border:0}.workgrid,.skillsgrid,.aboutgrid{grid-template-columns:1fr}.jobtop{display:block}.date{display:block;margin-top:4px}.contact{padding:25px}footer{display:block}footer span{display:block;margin:5px 0}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* COSMIC LAYER — deep-space palette, ambient nebulae and responsive orbital motion */
+:root{
+ --bg:#050713;--panel:#0b1021;--panel2:#111a31;--line:#27304b;
+ --ink:#eef2ff;--muted:#9aa6c5;--acid:#9cf6ff;--cyan:#a99cff;
+ --mono:'DM Mono',monospace;--sans:'Manrope',sans-serif;
+}
+body{background:
+ radial-gradient(ellipse at 50% 0%,#111a3b 0%,transparent 42%),
+ radial-gradient(ellipse at 80% 45%,#17113a55 0%,transparent 42%),
+ #050713}
+body:before{opacity:.1;background-image:linear-gradient(#7d8bb522 1px,transparent 1px),linear-gradient(90deg,#7d8bb522 1px,transparent 1px);background-size:70px 70px}
+#starfield{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.cosmic-glow{position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(75px);opacity:.14}
+.cosmic-glow-a{width:420px;height:420px;top:10%;left:-230px;background:#635cff}
+.cosmic-glow-b{width:500px;height:500px;right:-290px;top:52%;background:#00c8e8;opacity:.09}
+.topbar{background:#050713d9;border-bottom-color:#9da9ff20}
+.wordmark span,.eyebrow,.worknum,.job:before{color:var(--acid)}
+.status{color:#a8a0ff}.pulse{background:#a8a0ff;box-shadow:0 0 13px #a8a0ff}
+.navlinks a:hover{color:var(--acid)}
+.hero{min-height:710px}
+.hollow{-webkit-text-stroke:1px #aebcff}
+.btn{border-color:#424b70;background:#0b1021a8}
+.btn:hover{border-color:var(--acid);color:var(--acid);box-shadow:0 0 24px #91eaff20}
+.btn.primary{background:linear-gradient(110deg,#9cf6ff,#b7a6ff);border:0;color:#070a18;box-shadow:0 0 28px #91eaff28}
+.btn.primary:hover{background:linear-gradient(110deg,#c1fbff,#d1c6ff);color:#070a18}
+.microline{color:#8492b8}
+.agent-stage{perspective:900px;isolation:isolate}
+.agent-stage:before{content:"";position:absolute;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,#4d55b31c 0%,#3b6c9c0b 48%,transparent 70%);filter:blur(5px)}
+.orbit{border-color:#9caeff30;box-shadow:0 0 50px #5e77ff0b,inset 0 0 40px #7c8bff08}
+.orbit.two{border-color:#9cf6ff30}
+.orbit:before{background:#9cf6ff;box-shadow:0 0 18px #9cf6ff}
+.orbit:after{background:#b5a5ff;box-shadow:0 0 16px #b5a5ff}
+.core{width:190px;height:190px;background:radial-gradient(circle at 36% 28%,#344a78,#141c39 62%,#080d20);border:1px solid #a8b7ff80;box-shadow:0 0 95px #677cff25,inset 0 0 38px #9cf6ff16;transition:transform .35s,box-shadow .35s}
+.core:before{border-color:#a8b7ff55}
+.coremark{color:#c1b6ff;text-shadow:0 0 22px #9b8cff88}
+.corelabel{color:#b6c2e8}
+.node{background:#0a1024eF;border:1px solid #6977ad80;color:#dbe4ff;box-shadow:0 10px 35px #0008;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,box-shadow .25s,color .25s;cursor:default}
+.node i{background:var(--acid);box-shadow:0 0 9px var(--acid)}
+.node:hover,.node:focus{outline:none;transform:translateY(-4px) scale(1.06);border-color:var(--acid);color:#fff;box-shadow:0 0 28px #9cf6ff25}
+.agent-stage:has(.node:hover) .core{transform:scale(1.045);box-shadow:0 0 115px #677cff45,inset 0 0 42px #9cf6ff22}
+.stage-caption{color:#8392bd}
+.section{border-top-color:#aab6ff1c}
+.index{color:#b5a6ff}
+.signalbar,.signal,.work,.skill{border-color:#293452}
+.signal strong{color:var(--acid)}
+.work{background:linear-gradient(145deg,#111a32e8,#090e20e8);box-shadow:inset 0 1px #ffffff08}
+.work:hover{border-color:#9cf6ff;box-shadow:0 12px 45px #687bff13}
+.chip{border-color:#424d76;color:#c5d1f2}
+.metricnote{color:#8a96b7}
+.skill{background:#0a1022c9}
+.skill small,.principle b{color:#b5a6ff}
+.timeline{border-left-color:#53618d}
+.job:before{background:#9cf6ff;box-shadow:0 0 0 4px #9cf6ff1c,0 0 15px #9cf6ff80}
+.date,.contactlinks{color:#9cf6ff}
+.contact{border-color:#6977ad;background:radial-gradient(ellipse at 88% 0%,#33305f,#111a35 58%,#0b1021);box-shadow:0 0 60px #645bff12}
+.principles,.principle{border-color:#293452}
+footer{color:#7582a8}
+.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:560px){.agent-stage{transform:scale(.82);margin:-25px -35px}.hero{min-height:auto}}
+@media(prefers-reduced-motion:reduce){#starfield{display:none}}
+
+
+/* SOLAR SYSTEM — the engineer is the sun; every capability is in orbit */
+:root{--bg:#05070c;--panel:#0a1019;--panel2:#101a28;--line:#263449;--ink:#f2f5f8;--muted:#9ba9b8;--acid:#f5c96a;--cyan:#9dd9e8}
+body{background:radial-gradient(ellipse at 76% 34%,#111b2a 0%,transparent 38%),#05070c}
+body:before{opacity:.055;background-size:84px 84px}
+.cosmic-glow{opacity:.07}
+.hero{min-height:720px;gap:20px}
+.eyebrow,.wordmark span,.worknum,.job:before{color:#f5c96a}
+.hollow{-webkit-text-stroke:1px #d8e1eb}
+.btn{border-radius:2px}
+.btn.primary{background:#f5c96a;color:#090b0f;border-color:#f5c96a;box-shadow:none}
+.btn.primary:hover{background:#ffda88;color:#090b0f}
+.btn:hover{border-color:#f5c96a;color:#f5c96a;box-shadow:none}
+.solar-system{width:100%;max-width:520px;height:520px;min-height:520px;margin:auto;display:block;perspective:900px}
+.solar-system:before{content:"";position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,#f5c96a12,transparent 66%);filter:blur(10px);pointer-events:none}
+.orbit-track{position:absolute;left:50%;top:47%;border:1px solid #b8c8d51b;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.track-1{width:190px;height:190px}
+.track-2{width:285px;height:285px}
+.track-3{width:385px;height:385px}
+.track-4{width:475px;height:475px}
+.planet{position:absolute;top:0;left:50%;width:14px;height:14px;border-radius:50%;display:grid;place-items:center;pointer-events:auto;text-decoration:none;transform:translate(-50%,-50%);box-shadow:0 0 18px currentColor;transition:width .2s,height .2s,box-shadow .2s}
+.planet:before{content:"";position:absolute;inset:-8px;border:1px solid currentColor;border-radius:50%;opacity:.24}
+.planet span{position:absolute;left:50%;top:calc(100% + 13px);transform:translateX(-50%);font:9px var(--mono);letter-spacing:.12em;color:#dce4ed;white-space:nowrap;background:#080d15df;border:1px solid #ffffff20;padding:5px 7px;opacity:.0;transition:opacity .2s}
+.planet:hover,.planet:focus-visible{width:20px;height:20px;outline:none;box-shadow:0 0 30px currentColor}
+.planet:hover span,.planet:focus-visible span{opacity:1}
+.planet-ai{background:#9dd9e8;color:#9dd9e8}
+.planet-mcp{background:#f5c96a;color:#f5c96a;width:12px;height:12px}
+.planet-platform{background:#c2a9ff;color:#c2a9ff;width:16px;height:16px}
+.planet-scale{background:#f4f0e8;color:#f4f0e8;width:10px;height:10px}
+.orbit-track{animation:orbitSpin 34s linear infinite}
+.track-1{animation-duration:23s}
+.track-2{animation-duration:31s;animation-direction:reverse}
+.track-3{animation-duration:43s}
+.track-4{animation-duration:57s;animation-direction:reverse}
+@keyframes orbitSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.sun{position:absolute;left:50%;top:47%;width:142px;height:142px;transform:translate(-50%,-50%);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-decoration:none;color:#0a0c10;background:radial-gradient(circle at 35% 30%,#fff3c8 0%,#f5c96a 26%,#d58a35 65%,#7e461f 100%);box-shadow:0 0 24px #f5c96a66,0 0 75px #f5c96a25,0 0 145px #f5c96a13;transition:box-shadow .3s,transform .3s}
+.sun:before,.sun:after{content:"";position:absolute;inset:-11px;border:1px solid #f5c96a55;border-radius:50%;animation:sunPulse 4s ease-in-out infinite}
+.sun:after{inset:-21px;border-color:#f5c96a24;animation-delay:1s}
+.sun:hover{transform:translate(-50%,-50%) scale(1.04);box-shadow:0 0 34px #f5c96a88,0 0 100px #f5c96a35}
+@keyframes sunPulse{50%{transform:scale(1.035);opacity:.55}}
+.sun-core{font:500 28px var(--mono);letter-spacing:-.13em;color:#17120b}
+.sun-core span{color:#5a3a18}
+.sun-name{font:700 8px var(--mono);letter-spacing:.08em;color:#2a1b0c}
+.sun-role{font:7px var(--mono);letter-spacing:.1em;color:#563b1e}
+.solar-caption{position:absolute;left:50%;bottom:0;transform:translateX(-50%);font:9px var(--mono);letter-spacing:.14em;color:#8290a1;white-space:nowrap}
+.solar-live{display:inline-block;width:6px;height:6px;background:#f5c96a;border-radius:50%;margin-right:8px;box-shadow:0 0 10px #f5c96a}
+.stage-caption{display:none}
+.signal strong,.date,.contactlinks{color:#f5c96a}
+.index,.skill small,.principle b{color:#c2a9ff}
+.node{display:none}
+.work{background:linear-gradient(145deg,#101a28,#090e16);border-radius:2px}
+.work:hover{border-color:#f5c96a;box-shadow:0 12px 35px #f5c96a0c}
+.skill{border-radius:2px;background:#0a111b}
+.contact{border-radius:2px;background:linear-gradient(120deg,#121d2b,#0a1019);border-color:#39495c;box-shadow:none}
+@media(max-width:850px){.solar-system{margin:0 auto;max-width:500px}}
+@media(max-width:560px){.solar-system{width:520px;max-width:none;left:50%;position:relative;transform:translateX(-50%) scale(.68);transform-origin:top center;margin-bottom:-145px;margin-top:-10px}.hero{overflow:hidden;padding-bottom:45px}}
+@media(prefers-reduced-motion:reduce){.orbit-track,.sun:before,.sun:after{animation:none}}
+
+
+/* MILKY WAY SKY — a static, structured star field rather than random space particles */
+#starfield{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:1;display:block}
+body{background:#03050a;isolation:isolate}
+body:before{opacity:.018;background-image:linear-gradient(#8b9bb522 1px,transparent 1px),linear-gradient(90deg,#8b9bb522 1px,transparent 1px);background-size:110px 110px}
+.cosmic-glow{display:none}
+.hero{position:relative}
+.solar-system{isolation:isolate}
+.solar-system:before{background:radial-gradient(circle,#f5c96a0c,transparent 70%)}
+.topbar{background:#03050ae8;border-bottom-color:#dce8ff18}
+.section{border-top-color:#dce8ff16}
+.work{background:linear-gradient(145deg,#0c1420ed,#070b12ed)}
+.skill{background:#080e17eF}
+.contact{background:linear-gradient(120deg,#101a28f2,#080d15f2)}
+@media(prefers-reduced-motion:reduce){#starfield{opacity:.8}}
+
+
+/* Pointer illumination: the galaxy gently resolves around the cursor, like a telescope focus. */
+#starfield{transition:filter .35s ease,opacity .35s ease}
+body.galaxy-focus #starfield{filter:brightness(1.48) contrast(1.12);opacity:1}
+body.galaxy-focus .solar-system .orbit-track{border-color:#c9d9f455;transition:border-color .35s}
+body.galaxy-focus .solar-system .sun{box-shadow:0 0 30px #f5c96a88,0 0 105px #f5c96a42,0 0 175px #f5c96a20}
+@media(prefers-reduced-motion:reduce){#starfield{transition:none}}
+
+
+/* Mission control interactions */
+.solar-system{--pointer-x:50%;--pointer-y:45%;--orbit-rate:1;transition:filter .3s ease}
+.solar-system:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:50%;
+ background:radial-gradient(ellipse 170px 145px at var(--pointer-x) var(--pointer-y),rgba(190,214,255,.09),transparent 75%);
+ mix-blend-mode:screen;transition:opacity .25s}
+.orbit-track{animation-duration:calc(34s / var(--orbit-rate))}
+.track-1{animation-duration:calc(23s / var(--orbit-rate))}
+.track-2{animation-duration:calc(31s / var(--orbit-rate))}
+.track-3{animation-duration:calc(43s / var(--orbit-rate))}
+.track-4{animation-duration:calc(57s / var(--orbit-rate))}
+.planet{z-index:3}
+.planet.is-active{width:22px;height:22px;box-shadow:0 0 15px currentColor,0 0 45px currentColor,0 0 90px currentColor}
+.planet.is-active:before{inset:-12px;opacity:.55;animation:planetPing 1.8s ease-out infinite}
+.planet.is-active span{opacity:1}
+@keyframes planetPing{0%{transform:scale(.7);opacity:.65}100%{transform:scale(1.5);opacity:0}}
+.planet-readout{position:absolute;right:-8px;bottom:8px;z-index:5;width:205px;padding:12px 14px;background:#070c15e8;border:1px solid #aabbd52b;backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:4px;box-shadow:0 12px 40px #0007;transition:border-color .25s,transform .25s}
+.readout-kicker{font:8px var(--mono);letter-spacing:.12em;color:#f5c96a}
+.readout-title{font:600 13px var(--sans);color:#f2f5f8;line-height:1.35}
+.readout-detail{font:10px/1.55 var(--sans);color:#a6b2c2}
+.solar-system.has-selection .planet-readout{border-color:#f5c96a66;transform:translateY(-3px)}
+.solar-system.has-selection .sun{filter:brightness(1.08)}
+@media(max-width:560px){.planet-readout{right:50%;bottom:-8px;transform:translateX(50%);width:210px}.solar-system.has-selection .planet-readout{transform:translate(50%,-3px)}}
+@media(prefers-reduced-motion:reduce){.planet.is-active:before{animation:none}}
+
+
+/* Planetary bodies: layered atmospheres, terminator shading and restrained surface detail. */
+.planet{
+ position:absolute;isolation:isolate;overflow:visible;
+ border:1px solid rgba(230,239,255,.34);
+ background-color:#9dd9e8;
+ box-shadow:inset -5px -3px 7px #020611a8,inset 2px 2px 5px #ffffff55,0 0 12px currentColor,0 0 28px color-mix(in srgb,currentColor 35%,transparent);
+}
+.planet:before{
+ content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:
+  radial-gradient(ellipse at 27% 24%,#ffffffb8 0%,#ffffff3a 12%,transparent 35%),
+  linear-gradient(115deg,transparent 32%,#02061122 52%,#020611a8 100%);
+ box-shadow:inset -3px -2px 5px #0206119c;
+}
+.planet:after{
+ content:"";position:absolute;inset:-5px;border:1px solid currentColor;border-radius:50%;
+ opacity:.15;transform:scaleX(1.45) rotate(-18deg);pointer-events:none;
+}
+.planet-ai{background:
+ repeating-linear-gradient(165deg,#b6e7e8 0 2px,#7ab9c9 3px 5px,#d2e7d8 6px 7px,#5e8eaa 8px 10px);
+}
+.planet-mcp{background:
+ repeating-linear-gradient(25deg,#f4d58c 0 2px,#b77a42 3px 5px,#e5b66b 6px 7px,#80512e 8px 10px);
+}
+.planet-platform{background:
+ repeating-linear-gradient(155deg,#d2c1f4 0 2px,#8c77b9 3px 5px,#c2a9e9 6px 7px,#594b86 8px 10px);
+}
+.planet-scale{background:
+ repeating-linear-gradient(90deg,#e4e7e9 0 2px,#8f9eaa 3px 4px,#cbd2d8 5px 7px,#697783 8px 10px);
+}
+.planet-ai:before{background:radial-gradient(ellipse at 27% 22%,#fff 0%,#ffffff35 18%,transparent 42%),linear-gradient(115deg,transparent 28%,#06101b20 50%,#06101bd9 100%)}
+.planet-mcp:before{background:radial-gradient(ellipse at 27% 22%,#fff5cf 0%,#ffffff35 16%,transparent 42%),linear-gradient(115deg,transparent 28%,#26140624 50%,#261406e8 100%)}
+.planet-platform:before{background:radial-gradient(ellipse at 27% 22%,#fff 0%,#ffffff35 16%,transparent 42%),linear-gradient(115deg,transparent 28%,#100b2228 50%,#100b22e8 100%)}
+.planet-scale:before{background:radial-gradient(ellipse at 27% 22%,#fff 0%,#ffffff35 16%,transparent 42%),linear-gradient(115deg,transparent 28%,#09111a28 50%,#09111ae8 100%)}
+.planet span{
+ top:calc(100% + 17px);font-size:8px;letter-spacing:.15em;
+ background:#050a12ee;border:1px solid #ffffff26;
+ box-shadow:0 5px 18px #0009;
+}
+.planet.is-active{width:23px;height:23px;filter:saturate(1.2);box-shadow:inset -6px -4px 9px #020611a8,0 0 18px currentColor,0 0 45px currentColor,0 0 85px color-mix(in srgb,currentColor 45%,transparent)}
+.planet.is-active:after{opacity:.45;inset:-9px}
+.planet-readout{border-left:2px solid #f5c96a}
+.solar-system{--tilt-x:0deg;--tilt-y:0deg}
+.orbit-track{transform-style:preserve-3d}
+.track-1{border-color:#b7c7d72b}
+.track-2{border-color:#b7c7d720}
+.track-3{border-color:#b7c7d71a}
+.track-4{border-color:#b7c7d716}
+.sun{background:
+ radial-gradient(circle at 33% 25%,#fff9dc 0%,#ffe8a5 8%,#f5c96a 29%,#df9a43 59%,#87451e 100%);
+}
+.sun:before{border-color:#f5d58a7a;box-shadow:0 0 24px #f5c96a44}
+.sun:after{border-color:#f5d58a2d}
+@media(max-width:560px){
+ .planet span{font-size:7px;padding:4px 5px}
+}
+
+
+/* Mercury and the other orbiting targets have generous hit areas; pause motion on approach. */
+.solar-system .planet{
+ width:26px;height:26px;min-width:26px;min-height:26px;
+ cursor:pointer;touch-action:manipulation;z-index:40;
+}
+.solar-system .planet:before{
+ inset:5px;border-radius:50%;pointer-events:none;
+}
+.solar-system .planet:after{pointer-events:none}
+.solar-system .planet:hover,
+.solar-system .planet:focus-visible,
+.solar-system .planet.is-active{width:30px;height:30px}
+.solar-system .planet:hover:before,
+.solar-system .planet:focus-visible:before,
+.solar-system .planet.is-active:before{inset:3px}
+.solar-system .planet span{pointer-events:none}
+.solar-system.is-hovering .orbit-track{animation-play-state:paused!important}
+.solar-system .planet:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(hover:none){.solar-system .planet{width:30px;height:30px}}
+
+
+/* Direct contact channels */
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid #25d36680;color:#baf5ce;background:#25d36612;border-radius:3px;font:11px var(--mono);text-decoration:none;transition:.2s}
+.whatsapp-btn:hover{background:#25d36622;border-color:#25d366;color:#fff;transform:translateY(-2px)}
+.whatsapp-icon{width:19px;height:19px;display:block;flex:none}
+.contact-form{margin-top:30px;padding:25px;border:1px solid #ffffff1b;background:#080e12aa;display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:760px}
+.contact-form label{display:flex;flex-direction:column;gap:7px;color:#9eada6;font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.contact-form input,.contact-form textarea{width:100%;box-sizing:border-box;background:#0b1316;border:1px solid #34443e;color:#e8eee9;padding:12px;font:13px var(--sans);border-radius:2px;outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-color:var(--acid)}
+.contact-form textarea{min-height:115px;resize:vertical}
+.contact-form .full{grid-column:1/-1}
+.contact-form button{justify-self:start;cursor:pointer}
+.contact-form .form-note{font:10px var(--mono);color:#81918a;margin:0;align-self:center}
+.whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:100;display:flex;align-items:center;gap:9px;padding:12px 15px;border-radius:999px;background:#25d366;color:#062b15;box-shadow:0 8px 28px #0008;font:600 11px var(--mono);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 34px #000a}
+.whatsapp-float .whatsapp-icon{width:22px;height:22px}
+@media(max-width:650px){.contact-form{grid-template-columns:1fr;padding:18px}.contact-form .full{grid-column:auto}.whatsapp-float{right:14px;bottom:14px}.contact{flex-direction:column;align-items:flex-start}}
+
+
+/* Interactive nearby-galaxy selector */
+.galaxy-picker{position:fixed;left:22px;bottom:22px;z-index:80;width:min(310px,calc(100vw - 104px));padding:12px 13px 10px;background:rgba(5,10,18,.84);border:1px solid #a9bbd32b;backdrop-filter:blur(16px);box-shadow:0 12px 38px #0008;color:#e8edf5}
+.galaxy-picker-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px;font:8px var(--mono);letter-spacing:.12em;color:#8999ad}
+.galaxy-current{color:#d9c5a2}
+.galaxy-options{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.galaxy-option{min-width:0;display:grid;grid-template-columns:10px 1fr;grid-template-rows:auto auto;column-gap:7px;align-items:center;text-align:left;padding:7px 8px;background:#ffffff06;border:1px solid #ffffff12;color:#b8c4d2;cursor:pointer;font:10px var(--sans);transition:.2s}
+.galaxy-option span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.galaxy-option small{grid-column:2;font:8px var(--mono);color:#718197;margin-top:2px}
+.galaxy-option:hover,.galaxy-option.active{background:#ffffff12;border-color:#b9c9df66;color:#fff}
+.galaxy-option.active{box-shadow:inset 2px 0 #d8c39d}
+.galaxy-dot{grid-row:1/3;width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px currentColor}
+.galaxy-dot.mw{background:#e8d8b8;color:#e8d8b8}
+.galaxy-dot.and{background:#b9c7ed;color:#b9c7ed}
+.galaxy-dot.tri{background:#a9d6d0;color:#a9d6d0}
+.galaxy-dot.lmc{background:#c3a5df;color:#c3a5df}
+.galaxy-picker-note{margin-top:8px;color:#8190a3;font:9px/1.4 var(--mono)}
+@media(max-width:650px){.galaxy-picker{left:12px;bottom:12px;width:min(270px,calc(100vw - 88px));padding:9px}.galaxy-picker-head{font-size:7px}.galaxy-option{padding:6px;font-size:9px}.galaxy-picker-note{font-size:8px}}
+
+
+/* Earth–Moon orbital traffic: decorative, schematic satellite layer. */
+.orbital-neighborhood{
+ position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:2;
+ width:210px;height:210px;pointer-events:none;opacity:.78;
+ filter:drop-shadow(0 8px 24px #0009);
+}
+.orbital-neighborhood .orbit-earth,.orbital-neighborhood .orbit-moon{
+ position:absolute;border:1px solid #9db9d52b;border-radius:50%;left:50%;top:50%;
+ transform:translate(-50%,-50%);
+}
+.orbit-earth{width:128px;height:128px}
+.orbit-moon{width:196px;height:196px;border-style:dashed;border-color:#b7c8dd22}
+.orbital-earth{
+ position:absolute;left:50%;top:50%;width:37px;height:37px;transform:translate(-50%,-50%);
+ border-radius:50%;background:
+ radial-gradient(ellipse at 28% 30%,#c9f3ff 0 8%,transparent 25%),
+ radial-gradient(ellipse at 63% 45%,#70b77b 0 13%,transparent 14%),
+ radial-gradient(ellipse at 34% 68%,#4e986e 0 16%,transparent 17%),
+ radial-gradient(circle at 35% 30%,#4aa8d8,#155080 62%,#061a38 100%);
+ box-shadow:0 0 17px #58b9ed55,inset -7px -4px 10px #020817aa;
+}
+.orbital-moon{
+ position:absolute;left:calc(50% + 98px);top:50%;width:12px;height:12px;transform:translate(-50%,-50%);
+ border-radius:50%;background:radial-gradient(circle at 30% 25%,#f5f1df,#858b91 72%,#353b45);
+ box-shadow:0 0 10px #dce6f477;
+}
+.sat{
+ position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;
+ background:#dcecff;box-shadow:0 0 8px 2px #9dcfffaa;
+}
+.sat:after{content:"";position:absolute;width:11px;height:2px;left:-3px;top:1px;background:#9dbbd8;opacity:.8}
+.sat-a{animation:earthSatA 8s linear infinite}
+.sat-b{animation:earthSatB 11s linear infinite}
+.sat-c{animation:earthSatC 14s linear infinite}
+.sat-l1{animation:lunarSat 18s linear infinite;background:#f4d8a0;box-shadow:0 0 7px #f4d8a0}
+.sat-l2{animation:lunarSat2 23s linear infinite;background:#f4d8a0;box-shadow:0 0 7px #f4d8a0}
+@keyframes earthSatA{from{transform:rotate(0deg) translateX(64px)}to{transform:rotate(360deg) translateX(64px)}}
+@keyframes earthSatB{from{transform:rotate(120deg) translateX(64px)}to{transform:rotate(480deg) translateX(64px)}}
+@keyframes earthSatC{from{transform:rotate(240deg) translateX(64px)}to{transform:rotate(600deg) translateX(64px)}}
+@keyframes lunarSat{from{transform:rotate(30deg) translateX(96px)}to{transform:rotate(390deg) translateX(96px)}}
+@keyframes lunarSat2{from{transform:rotate(210deg) translateX(96px)}to{transform:rotate(570deg) translateX(96px)}}
+.orbit-caption{
+ position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;
+ font:7px var(--mono);letter-spacing:.13em;color:#b5c8dc8a;text-shadow:0 1px 5px #000;
+}
+.orbit-caption.top{top:-8px}.orbit-caption.bottom{bottom:-8px}
+@media(max-width:760px){.orbital-neighborhood{right:8px;top:auto;bottom:82px;transform:scale(.72);transform-origin:bottom right;opacity:.42}}
+@media(prefers-reduced-motion:reduce){.sat{animation:none!important}}
+
+
+/* Fix: keep the inner-orbit label clear of the Sun. */
+.solar-system .orbit-track{z-index:20}
+.solar-system .sun{z-index:10}
+.solar-system .planet-readout{z-index:50}
+.solar-system .planet span{
+  top:auto;
+  bottom:calc(100% + 12px);
+  left:50%;
+  transform:translateX(-50%);
+  z-index:60;
+}
+
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <div class="logo">SHW</div>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-        
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <a href="#contact" class="cta-button">Get In Touch</a>
-        </div>
-    </nav>
+<canvas id="starfield" aria-hidden="true"></canvas>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Sajad Hussain Wadoo</h1>
-            <div class="subtitle">Staff Software Engineer</div>
-            <div class="tagline">Platform Architecture | Distributed Systems | Security</div>
-            <div class="hero-buttons">
-                <a href="#contact" class="btn-primary">Hire Me</a>
-                <a href="#projects" class="btn-secondary">View Work</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about fade-in">
-        <h2 class="section-title">About Me</h2>
-        <div class="about-content">
-            <div class="about-text">
-                <p>Staff Software Engineer with <strong>8+ years</strong> of experience leading platform architecture for large-scale SaaS systems. Expert in distributed systems, performance engineering, identity platforms, and modernization of legacy monoliths.</p>
-                <p style="margin-top: 1rem;">Proven record of cutting infrastructure costs, improving reliability, and driving customer satisfaction at scale. Owns systems end-to-end — from design to production incidents.</p>
-                <p style="margin-top: 1rem;">I specialize in transforming complex technical challenges into scalable, secure, and high-performance solutions that deliver measurable business impact.</p>
-            </div>
-            <div class="about-highlights">
-                <div class="highlight-card">
-                    <div class="highlight-number">8+</div>
-                    <div class="highlight-label">Years Experience</div>
-                </div>
-                <div class="highlight-card">
-                    <div class="highlight-number">50%</div>
-                    <div class="highlight-label">Traffic Reduction</div>
-                </div>
-                <div class="highlight-card">
-                    <div class="highlight-number">&lt;2hr</div>
-                    <div class="highlight-label">Recovery Time</div>
-                </div>
-                <div class="highlight-card">
-                    <div class="highlight-number">100K+</div>
-                    <div class="highlight-label">Users Served</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience fade-in">
-        <h2 class="section-title">Professional Experience</h2>
-        <div class="timeline">
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">Sept 2023 – Present</div>
-                    <div class="timeline-title">Staff Software Engineer</div>
-                    <div class="timeline-company">BQE Software (Promoted from Senior)</div>
-                    <div class="timeline-description">
-                        <strong>Foundation Team – Platform Architecture</strong>
-                        <ul>
-                            <li>Architected company-wide micro-frontend platform enabling independent team deployments</li>
-                            <li>Led production performance engineering; cut traffic 50% (15M → 7M in 7 days)</li>
-                            <li>Designed federated identity platform with SAML 2.0 & OIDC</li>
-                            <li>Production incident commander — WAR room lead, ship hotfixes &lt;2 hours</li>
-                            <li>Delivered highest NPS improvement in 2 years, reducing churn</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">Mar 2022 – Aug 2023</div>
-                    <div class="timeline-title">Senior Full Stack Engineer</div>
-                    <div class="timeline-company">Annalect (Omnicom Media Group)</div>
-                    <div class="timeline-description">
-                        <ul>
-                            <li>Designed event-driven microservices using .NET & RabbitMQ</li>
-                            <li>Built serverless pipelines (Lambda, API Gateway, SQS)</li>
-                            <li>Owned production ad integrations (Google, Meta, MailChimp)</li>
-                            <li>Established observability using CloudWatch</li>
-                            <li>Led system design reviews</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">Sept 2017 – Feb 2022</div>
-                    <div class="timeline-title">Software Engineer</div>
-                    <div class="timeline-company">BQE Software</div>
-                    <div class="timeline-description">
-                        <ul>
-                            <li>Built core CRM & finance modules for BQE Core</li>
-                            <li>Led feature delivery end-to-end for critical modules</li>
-                            <li>Designed real-time analytics dashboards</li>
-                            <li>Acted as technical point-of-contact for junior engineers</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills fade-in">
-        <h2 class="section-title">Core Skills</h2>
-        <div class="skills-grid">
-            <div class="skill-category">
-                <h3>Architecture & Systems</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Distributed Systems</span>
-                    <span class="skill-tag">Microservices</span>
-                    <span class="skill-tag">Micro-frontends</span>
-                    <span class="skill-tag">Event-driven</span>
-                    <span class="skill-tag">Platform Modernization</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h3>Backend</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">C#</span>
-                    <span class="skill-tag">.NET Core</span>
-                    <span class="skill-tag">ASP.NET MVC</span>
-                    <span class="skill-tag">Web API</span>
-                    <span class="skill-tag">CQRS</span>
-                    <span class="skill-tag">Entity Framework</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h3>Frontend</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Vue.js</span>
-                    <span class="skill-tag">React</span>
-                    <span class="skill-tag">TypeScript</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">Vite</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h3>Cloud & Infrastructure</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">AWS</span>
-                    <span class="skill-tag">Lambda</span>
-                    <span class="skill-tag">API Gateway</span>
-                    <span class="skill-tag">SQS</span>
-                    <span class="skill-tag">SNS</span>
-                    <span class="skill-tag">CloudWatch</span>
-                    <span class="skill-tag">Redis</span>
-                </div>
-            </div>
-            <div class="skill-category">
-                <h3>Security</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">SSO</span>
-                    <span class="skill-tag">OAuth2</span>
-                    <span class="skill-tag">JWT</span>
-                    <span class="skill-tag">SAML 2.0</span>
-                    <span class="skill-tag">OIDC</span>
-                    <span class="skill-tag">OWASP</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="orbital-neighborhood" aria-hidden="true">
+  <div class="orbit-earth"></div>
+  <div class="orbit-moon"></div>
+  <div class="orbital-earth"></div>
+  <div class="orbital-moon"></div>
+  <i class="sat sat-a"></i><i class="sat sat-b"></i><i class="sat sat-c"></i>
+  <i class="sat sat-l1"></i><i class="sat sat-l2"></i>
+  <span class="orbit-caption top">EARTH · LEO / STARLINK</span>
+  <span class="orbit-caption bottom">MOON · LUNAR ORBITERS</span>
+</div>
 
 
-    <!-- Impact Section -->
-  <section id="impact" class="impact fade-in">
-    <h2 class="section-title" style="color: white;">Impact & Leadership</h2>
-    <div class="impact-grid">
-        <div class="impact-card">
-            <div class="impact-icon">🏗️</div>
-            <div class="impact-title">System Architecture</div>
-            <div class="impact-description">
-                Led the design and evolution of scalable systems with a focus on reliability,
-                performance, and long-term maintainability.
-            </div>
-        </div>
-        <div class="impact-card">
-            <div class="impact-icon">🔄</div>
-            <div class="impact-title">Platform Modernization</div>
-            <div class="impact-description">
-                Drove platform modernization initiatives, aligning technical strategy with
-                product goals while minimizing risk to customers.
-            </div>
-        </div>
-        <div class="impact-card">
-            <div class="impact-icon">🛡️</div>
-            <div class="impact-title">Operational Ownership</div>
-            <div class="impact-description">
-                Owned production health and incident response, improving observability,
-                resilience, and engineering best practices across teams.
-            </div>
-        </div>
-        <div class="impact-card">
-            <div class="impact-icon">🤝</div>
-            <div class="impact-title">Cross-Functional Leadership</div>
-            <div class="impact-description">
-                Partnered closely with product, design, and leadership to deliver
-                high-impact initiatives and guide technical decision-making.
-            </div>
-        </div>
-    </div>
+<div class="galaxy-picker" role="group" aria-label="Choose a nearby galaxy">
+  <div class="galaxy-picker-head"><span>EARTH SKY / GALAXY VIEW</span><span class="galaxy-current" id="galaxy-current">MILKY WAY</span></div>
+  <div class="galaxy-options">
+    <button type="button" class="galaxy-option active" data-galaxy="milkyway" aria-pressed="true"><span class="galaxy-dot mw"></span><span>Milky Way</span><small>Home</small></button>
+    <button type="button" class="galaxy-option" data-galaxy="andromeda" aria-pressed="false"><span class="galaxy-dot and"></span><span>Andromeda</span><small>~2.5M ly</small></button>
+    <button type="button" class="galaxy-option" data-galaxy="triangulum" aria-pressed="false"><span class="galaxy-dot tri"></span><span>Triangulum</span><small>~2.7M ly</small></button>
+    <button type="button" class="galaxy-option" data-galaxy="lmc" aria-pressed="false"><span class="galaxy-dot lmc"></span><span>Large Magellanic</span><small>~163K ly</small></button>
+  </div>
+  <div class="galaxy-picker-note" id="galaxy-note">You are inside our barred spiral galaxy.</div>
+</div>
+
+<div class="cosmic-glow cosmic-glow-a" aria-hidden="true"></div><div class="cosmic-glow cosmic-glow-b" aria-hidden="true"></div>
+<div class="topbar"><div class="wrap nav"><a class="wordmark" href="#top">SHW<span> / </span>ENGINEERING</a><div class="navlinks"><a href="#work">Work</a><a href="#systems">Systems</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div><div class="navright"><span class="status"><i class="pulse"></i> OPEN TO SELECT ROLES</span></div></div></div>
+<main id="top" class="wrap">
+<header class="hero">
+<div>
+<div class="eyebrow">Principal software engineer / Applied AI</div>
+<h1>Make it<br><span class="hollow">intelligent.</span><br>Make it <span style="color:var(--acid)">scale.</span><span class="cursor"></span></h1>
+<p class="hero-copy">I’m <strong>Sajad Hussain Wadoo</strong> — a <strong>Principal Software Engineer</strong> with 9+ years of experience working at the intersection of <strong>agentic AI, platform architecture and distributed systems.</strong> I turn complex product needs into dependable software foundations, and connect AI capabilities to the systems businesses already run.</p>
+<div class="hero-actions"><a class="btn primary" href="#work">Explore selected work <span>↓</span></a><a class="btn" href="mailto:sajidwadoo@gmail.com">Start a conversation ↗</a></div>
+<div class="microline">PRINCIPAL SOFTWARE ENGINEER&nbsp;&nbsp; / &nbsp;&nbsp;9+ YEARS EXPERIENCE&nbsp;&nbsp; / &nbsp;&nbsp;SRINAGAR, INDIA&nbsp;&nbsp; / &nbsp;&nbsp;REMOTE + RELOCATION</div>
+</div>
+<div class="agent-stage solar-system" id="orbit-lab" aria-label="Interactive solar system. Sajad is the Sun; the four orbiting planets represent Applied AI, MCP, Platform Architecture and Engineering at Scale. Hover or select a planet.">
+  <div class="orbit-track track-4"><a class="planet planet-scale" data-planet="scale" data-title="Engineering at scale" data-detail="Performance, reliability and systems built for demanding enterprise workloads." href="#systems" aria-label="Explore engineering scale"><span>SCALE</span></a></div>
+  <div class="orbit-track track-3"><a class="planet planet-platform" data-planet="platform" data-title="Platform architecture" data-detail="Vue micro-frontends, legacy modernization and cohesive product foundations." href="#journey" aria-label="Explore platform architecture"><span>PLATFORMS</span></a></div>
+  <div class="orbit-track track-2"><a class="planet planet-mcp" data-planet="mcp" data-title="MCP & integrations" data-detail="Co-architecting an MCP server that exposes public REST APIs to AI agents." href="#work" aria-label="Explore MCP and integrations"><span>MCP</span></a></div>
+  <div class="orbit-track track-1"><a class="planet planet-ai" data-planet="ai" data-title="Applied AI" data-detail="Agentic workflows, retrieval and practical AI capabilities for enterprise products." href="#work" aria-label="Explore applied AI work"><span>APPLIED AI</span></a></div>
+  <a class="sun" href="#about" aria-label="Meet Sajad">
+    <span class="sun-core">S<span>H</span>W</span>
+    <span class="sun-name">SAJAD HUSSAIN WADOO</span>
+    <span class="sun-role">PRINCIPAL ENGINEER / SYSTEMS THINKER</span>
+  </a>
+  <div class="solar-caption"><span class="solar-live"></span> ONE ENGINEERING CORE. MULTIPLE ORBITS.</div>
+  <div class="planet-readout" aria-live="polite">
+    <span class="readout-kicker">MISSION CONTROL / SELECT A PLANET</span>
+    <strong class="readout-title">Explore my universe</strong>
+    <span class="readout-detail">Hover, focus or select an orbiting capability.</span>
+  </div>
+</div>
+</header>
+
+<section class="section reveal" id="work">
+<div class="sectionhead"><div><div class="eyebrow">01 / Selected work</div><h2>Architecture in action.</h2></div><p class="sectiondesc">A few engineering initiatives across AI integration, platform architecture and performance. Scope is described deliberately: individual leadership where applicable, collaborative ownership where shared.</p></div>
+<div class="workgrid">
+<article class="work"><div class="worknum">CASE 01 — APPLIED AI</div><h3>Core Advisor</h3><p>Technical lead for Core Advisor, contributing to technical direction and delivery in collaboration with principal engineers. Focused on the engineering foundations for an AI-enabled advisor experience.</p><div class="chips"><span class="chip">Agentic workflows</span><span class="chip">Enterprise SaaS</span><span class="chip">Technical leadership</span></div></article>
+<article class="work"><div class="worknum">CASE 02 — AI INTEROPERABILITY</div><h3>MCP server / Enterprise APIs</h3><p>Co-architected an MCP server exposing public REST APIs to AI agents — creating a bridge between established enterprise capabilities and agent-accessible tools.</p><div class="chips"><span class="chip">MCP</span><span class="chip">REST APIs</span><span class="chip">Tool calling</span></div></article>
+<article class="work"><div class="worknum">CASE 03 — PLATFORM ENGINEERING</div><h3>Vue 3 micro-frontend platform</h3><p>Led a Vue 3 micro-frontend platform and gradual modernization of a legacy .NET MVC product, evolving the application architecture incrementally.</p><div class="chips"><span class="chip">Vue 3</span><span class="chip">Micro-frontends</span><span class="chip">.NET MVC</span></div></article>
+<article class="work"><div class="worknum">CASE 04 — PERFORMANCE</div><h3>High-volume lookup optimization</h3><p>Improved a high-volume lookup path through targeted performance engineering, reducing unnecessary load on the primary API tier and improving average latency.</p><div class="chips"><span class="chip">Caching</span><span class="chip">API performance</span><span class="chip">Distributed systems</span></div></article>
+</div>
 </section>
 
+<section class="section reveal" id="systems">
+<div class="sectionhead"><div><div class="eyebrow">02 / Production signals</div><h2>Impact, in the numbers.</h2></div><p class="sectiondesc">Reported outcomes from performance optimization work. Shared here as candidate-supplied metrics, not independently audited claims.</p></div>
+<div class="signalbar"><div class="signal"><strong>35–40M → &lt;300</strong><span>Lookup calls / week</span></div><div class="signal"><strong>~62%</strong><span>Less primary API-tier traffic</span></div><div class="signal"><strong>104 → 82ms</strong><span>Average latency</span></div></div>
+<div class="metricnote">METRICS PROVIDED BY CANDIDATE · VALIDATE AGAINST SOURCE TELEMETRY BEFORE FORMAL CASE-STUDY USE</div>
+<div style="margin-top:62px"><div class="eyebrow">The engineering toolkit</div><h2 style="font-size:clamp(28px,4vw,40px);letter-spacing:-.055em;margin:10px 0 25px">The stack behind the systems.</h2></div>
+<div class="skillsgrid">
+<div class="skill"><div class="skillhead"><h3>Applied AI & Agents</h3><small>01</small></div><p>Python, FastAPI, Amazon Bedrock, LangGraph, ReAct, RAG, RAGAS, embeddings, tool calling, memory, OpenSearch, vector search.</p></div>
+<div class="skill"><div class="skillhead"><h3>Enterprise Backend</h3><small>02</small></div><p>.NET, C#, ASP.NET Core, REST APIs, microservices, distributed systems, CQRS, event-driven architecture.</p></div>
+<div class="skill"><div class="skillhead"><h3>Cloud & Infrastructure</h3><small>03</small></div><p>AWS, Lambda, API Gateway, SQS, SNS, CloudWatch, Redis, caching and observability.</p></div>
+<div class="skill"><div class="skillhead"><h3>Frontend Platforms</h3><small>04</small></div><p>Vue 3, React, TypeScript, JavaScript, Vite, micro-frontends and legacy modernization.</p></div>
+<div class="skill"><div class="skillhead"><h3>Security & Identity</h3><small>05</small></div><p>SSO, OAuth 2.0, JWT, OIDC, SAML 2.0, OWASP and enterprise identity integration.</p></div>
+<div class="skill"><div class="skillhead"><h3>Architecture & Leadership</h3><small>06</small></div><p>System design, collaborative architecture, technical direction, incident response and cross-team delivery.</p></div>
+</div>
+</section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact fade-in">
-        <h2 class="section-title">Get In Touch</h2>
-        <div class="contact-content">
-            <div class="contact-info">
-                <div class="contact-item">
-                    <div class="contact-icon">📧</div>
-                    <div class="contact-details">
-                        <h3>Email</h3>
-                        <p>sajidwadoo@gmail.com</p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">📱</div>
-                    <div class="contact-details">
-                        <h3>Phone</h3>
-                        <p>+91-7006271293</p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">📍</div>
-                    <div class="contact-details">
-                        <h3>Location</h3>
-                        <p>Srinagar, India</p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">💼</div>
-                    <div class="contact-details">
-                        <h3>Status</h3>
-                        <p>Open to Opportunities</p>
-                    </div>
-                </div>
-            </div>
-            <div class="contact-form">
-                <form id="contactForm">
-                    <div class="form-group">
-                        <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" required></textarea>
-                    </div>
-                    <button type="submit" class="cta-button" style="width: 100%;">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
+<section class="section reveal" id="journey">
+<div class="experience"><div class="expintro"><div class="eyebrow">03 / Career path</div><h2 style="font-size:36px;letter-spacing:-.06em;line-height:1.1;margin:12px 0">Built through<br>real product work.</h2><p>Enterprise SaaS, platform evolution and engineering leadership across product teams.</p></div>
+<div class="timeline">
+<div class="job"><div class="jobtop"><h3>Principal Software Engineer</h3><span class="date">APR 2026 — PRESENT</span></div><div class="company">BQE Software</div><ul><li>Technical lead for Core Advisor; drive engineering delivery and collaborate with principal engineers on architecture decisions across agent workflows, enterprise retrieval, memory, tool integration and evaluation.</li><li>Co-architected an MCP server exposing BQE Core public REST API capabilities as callable tools for AI agents.</li><li>Designed a tiered in-memory/Redis cache with single-flight refresh and datacenter-scoped keys, reducing a hot lookup from ~35–40M calls per week to fewer than 300, cutting primary API-tier traffic by ~62% and average latency from 104 ms to 82 ms (21%).</li><li>Delivered security and reliability work including OpenSearch audit logging, TOTP two-factor authentication, controlled user impersonation, service-worker recovery and Redis/SSE/BroadcastChannel real-time push.</li></ul></div>
+<div class="job"><div class="jobtop"><h3>Staff Software Engineer</h3><span class="date">APR 2025 — MAR 2026</span></div><div class="company">BQE Software</div><ul><li>Implemented silent token refresh across the MVC application, Vue client and API, including cross-app cookie sharing and smart refresh-token handling.</li><li>Built out the micro-frontend router shell, shared runtime and artifact packaging; moved session state to Redis behind AWS ALB.</li><li>Delivered Admin Portal SSO and AWS AppConfig feature flags; diagnosed and remediated browser-tab freezing and production JavaScript errors.</li></ul></div>
+<div class="job"><div class="jobtop"><h3>Senior Software Engineer</h3><span class="date">SEP 2023 — MAR 2025</span></div><div class="company">BQE Software</div><ul><li>Led the Vue 3 micro-frontend platform from proof of concept through production, including shared libraries, hybrid MVC/Vue navigation, router shell, shared Vue/Pinia/Vue Router runtime and independent deployment.</li><li>Enabled five micro-frontends plus a datagrid inside the legacy .NET MVC product; adoption spans multiple product teams, 25+ active engineers and roughly 4,000 platform-repository commits.</li><li>Delivered enterprise SSO using SAML 2.0 and OIDC, including connector applications for Microsoft Entra, Okta and Google Workspace.</li></ul></div>
+<div class="job"><div class="jobtop"><h3>Senior Software Engineer</h3><span class="date">MAR 2022 — AUG 2023</span></div><div class="company">Annalect · Omnicom Media Group</div><ul><li>Designed .NET Core microservices and event-driven integrations using RabbitMQ and AWS serverless services.</li><li>Contributed to architecture, code reviews, CloudWatch monitoring and integrations with Google Ads, Meta and Mailchimp.</li></ul></div>
+<div class="job"><div class="jobtop"><h3>Software Engineer</h3><span class="date">DEC 2017 — MAR 2022</span></div><div class="company">BQE Software</div><ul><li>Led development of the Core CRM module from requirements and technical design through implementation and release.</li><li>Delivered CRM workflows, proposal and quote capabilities, reminders, imports, exports, API enhancements, dashboard widgets, finance functionality and reporting using C#, ASP.NET MVC/Web API, JavaScript and SQL.</li></ul></div>
+</div></div>
+</section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="social-links">
-            <a href="mailto:sajidwadoo@gmail.com" class="social-link">📧</a>
-            <a href="tel:+917006271293" class="social-link">📱</a>
-        </div>
-        <p>&copy; 2026 Sajad Hussain Wadoo. All rights reserved.</p>
-    </footer>
+<section class="section reveal" id="about">
+<div class="sectionhead"><div><div class="eyebrow">04 / Operating philosophy</div><h2>Pragmatic by design.</h2></div></div>
+<div class="aboutgrid"><div><p>I’m a Principal Software Engineer with 9+ years in enterprise SaaS and product engineering. My work spans established platform evolution, API and distributed-systems design, production performance and emerging applied AI capabilities.</p><p>I care about what happens after the demo: security, observability, performance, maintainability and the fit between AI capabilities and real business workflows. I value collaborative architecture, clear trade-offs and incremental modernization that respects customers and delivery realities.</p></div><div class="principles"><div class="principle"><b>01</b><span>Build for production, not just possibility.</span></div><div class="principle"><b>02</b><span>Connect intelligence to useful tools and workflows.</span></div><div class="principle"><b>03</b><span>Modernize without destabilizing what already works.</span></div><div class="principle"><b>04</b><span>Make architecture a collaborative practice.</span></div></div></div>
+</section>
 
-    <script>
-        $(document).ready(function() {
-            // Navbar scroll effect
-            $(window).scroll(function() {
-                if ($(window).scrollTop() > 50) {
-                    $('#navbar').addClass('scrolled');
-                } else {
-                    $('#navbar').removeClass('scrolled');
-                }
-            });
+<section class="section reveal" id="contact"><div class="contact"><div><div class="eyebrow">05 / Open channel</div><h2>Have a hard problem<br>worth engineering?</h2><p>Open to high-impact conversations around applied AI architecture, AI platforms, enterprise systems and technical leadership. The fastest way to reach me is WhatsApp.</p><div class="contactlinks"><a href="mailto:sajidwadoo@gmail.com">SAJIDWADOO@GMAIL.COM ↗</a><a href="tel:+917006271293">+91 70062 71293 ↗</a><span>SRINAGAR, INDIA</span></div><div class="contact-actions"><a class="whatsapp-btn" href="https://wa.me/917006271293?text=Hi%20Sajad%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" aria-label="Chat with Sajad on WhatsApp"><svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3.2A12.72 12.72 0 0 0 5.1 22.4L3.3 29l6.75-1.77A12.8 12.8 0 1 0 16.04 3.2Zm0 23.25c-1.95 0-3.86-.52-5.53-1.5l-.4-.24-4 1.05 1.07-3.9-.26-.41a10.5 10.5 0 1 1 9.12 5Zm5.77-7.87c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.52-.16-.74.16-.22.33-.84 1.05-1.03 1.27-.19.22-.38.25-.7.08-.33-.16-1.38-.51-2.63-1.63-.97-.86-1.62-1.92-1.81-2.25-.19-.32-.02-.5.14-.66.14-.14.32-.38.49-.57.16-.19.22-.33.32-.54.11-.22.06-.41-.02-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.1 1.9-.78 2.17-1.54.27-.76.27-1.41.19-1.54-.08-.14-.3-.22-.62-.38Z"/></svg>Message me on WhatsApp</a><a class="btn" href="mailto:sajidwadoo@gmail.com?subject=Let's%20connect">Email me ↗</a></div></div><a class="btn primary" href="https://wa.me/917006271293?text=Hi%20Sajad%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer">Start a WhatsApp chat ↗</a></div><form class="contact-form" action="https://formspree.io/f/sajidwadoo@gmail.com" method="POST"><label>Your name<input type="text" name="name" autocomplete="name" required></label><label>Your email<input type="email" name="email" autocomplete="email" required></label><label class="full">Subject<input type="text" name="subject" required></label><label class="full">Message<textarea name="message" required></textarea></label><input type="hidden" name="_subject" value="New portfolio enquiry for Sajad Hussain Wadoo"><button class="btn primary" type="submit">Send enquiry ↗</button><p class="form-note">Your message will be sent to my email via Formspree.</p></form></section>
+</main>
+<a class="whatsapp-float" href="https://wa.me/917006271293?text=Hi%20Sajad%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" aria-label="Contact Sajad directly on WhatsApp"><svg class="whatsapp-icon" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.04 3.2A12.72 12.72 0 0 0 5.1 22.4L3.3 29l6.75-1.77A12.8 12.8 0 1 0 16.04 3.2Zm0 23.25c-1.95 0-3.86-.52-5.53-1.5l-.4-.24-4 1.05 1.07-3.9-.26-.41a10.5 10.5 0 1 1 9.12 5Zm5.77-7.87c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.52-.16-.74.16-.22.33-.84 1.05-1.03 1.27-.19.22-.38.25-.7.08-.33-.16-1.38-.51-2.63-1.63-.97-.86-1.62-1.92-1.81-2.25-.19-.32-.02-.5.14-.66.14-.14.32-.38.49-.57.16-.19.22-.33.32-.54.11-.22.06-.41-.02-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.54-.73-.55h-.62c-.22 0-.57.08-.87.41-.3.32-1.14 1.11-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.1 1.9-.78 2.17-1.54.27-.76.27-1.41.19-1.54-.08-.14-.3-.22-.62-.38Z"/></svg>WhatsApp</a>
+<footer class="wrap"><span>© <span id="year"></span> SAJAD HUSSAIN WADOO</span><span>ENGINEERED WITH INTENT / APPLIED AI + SYSTEMS</span></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
 
-            // Smooth scrolling for navigation links
-            $('.nav-link, .cta-button, .btn-primary, .btn-secondary').on('click', function(e) {
-                if (this.hash !== '') {
-                    e.preventDefault();
-                    const hash = this.hash;
-                    $('html, body').animate({
-                        scrollTop: $(hash).offset().top - 80
-                    }, 800);
-                    
-                    // Update active nav link
-                    $('.nav-link').removeClass('active');
-                    $(this).addClass('active');
-                }
-            });
+// Structured Milky Way sky: a deterministic, physically-inspired view from inside the galactic disk.
+(() => {
+ const canvas=document.getElementById('starfield');
+ if(!canvas) return;
+ const ctx=canvas.getContext('2d');
+ let w=0,h=0,dpr=1;
+ // Seeded random generator keeps the star map stable between visits/resizes.
+ let seed=734921;
+ const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function paint(){
+  seed=734921;
+  dpr=Math.min(window.devicePixelRatio||1,2);
+  w=window.innerWidth;h=window.innerHeight;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle='#03050a';ctx.fillRect(0,0,w,h);
 
-            // Active nav link on scroll
-            $(window).scroll(function() {
-                const scrollPos = $(window).scrollTop() + 100;
-                $('.nav-link').each(function() {
-                    const currLink = $(this);
-                    const refElement = $(currLink.attr('href'));
-                    if (refElement.position() && refElement.position().top <= scrollPos && 
-                        refElement.position().top + refElement.height() > scrollPos) {
-                        $('.nav-link').removeClass('active');
-                        currLink.addClass('active');
-                    }
-                });
-            });
+  // A broad, gently curved galactic plane, with a denser bulge toward the galactic centre.
+  const angle=-0.31, ca=Math.cos(angle), sa=Math.sin(angle);
+  const cx=w*.53, cy=h*.53, halfWidth=Math.hypot(w,h)*.62;
+  const bandWidth=Math.max(58,h*.145);
+  const dust=[];
+  for(let i=0;i<7;i++) dust.push({offset:(i-3)*.105+(rand()-.5)*.035,phase:rand()*6.28,amp:.025+rand()*.025,width:.012+rand()*.012});
+  // Subtle diffuse light in the galactic plane, not a graphic neon stripe.
+  const glow=ctx.createLinearGradient(0,h*.18,0,h*.9);
+  glow.addColorStop(0,'rgba(5,10,20,0)');
+  glow.addColorStop(.5,'rgba(48,61,91,.12)');
+  glow.addColorStop(1,'rgba(5,10,20,0)');
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);
+  const nebula=ctx.createRadialGradient(halfWidth*.28,0,5,halfWidth*.28,0,halfWidth*.75);
+  nebula.addColorStop(0,'rgba(155,139,130,.15)');
+  nebula.addColorStop(.22,'rgba(91,111,143,.12)');
+  nebula.addColorStop(.62,'rgba(39,58,91,.07)');
+  nebula.addColorStop(1,'rgba(3,5,10,0)');
+  ctx.fillStyle=nebula;ctx.fillRect(-halfWidth,-bandWidth*2,halfWidth*2,bandWidth*4);
+  ctx.restore();
 
-            // Fade in animation on scroll
-            function checkFadeIn() {
-                $('.fade-in').each(function() {
-                    const elementTop = $(this).offset().top;
-                    const elementBottom = elementTop + $(this).outerHeight();
-                    const viewportTop = $(window).scrollTop();
-                    const viewportBottom = viewportTop + $(window).height();
+  // Draw thousands of stars: strongly concentrated around the galactic plane,
+  // with a dense central bulge, varied magnitudes and a few nearby bright stars.
+  const starCount=Math.round(clamp(w*h/390,900,4200));
+  for(let i=0;i<starCount;i++){
+   const along=(rand()-.5)*2;
+   const bulge=Math.exp(-Math.pow((along-.29)/.22,2));
+   const spread=bandWidth*(.18+rand()*.9);
+   const normal=(rand()*2-1)*spread*(.42+bulge*.45);
+   const x=cx+along*halfWidth*ca-normal*sa;
+   const y=cy+along*halfWidth*sa+normal*ca;
+   if(x<-4||x>w+4||y<-4||y>h+4) continue;
+   const normalized=normal/bandWidth;
+   let density=Math.exp(-normalized*normalized*1.55);
+   density*=.52+bulge*.9;
+   // Dark molecular-cloud lanes obscure background stars; their edges are irregular.
+   let obscured=0;
+   for(const lane of dust){
+    const lanePos=lane.offset*bandWidth+Math.sin(along*8+lane.phase)*lane.amp*bandWidth;
+    const d=Math.abs(normal-lanePos);
+    obscured=Math.max(obscured,Math.exp(-Math.pow(d/(lane.width*bandWidth),2))*.78);
+   }
+   if(rand()>density*(1-obscured*.82)*.92+.025) continue;
+   const mag=rand();
+   const radius=mag>.997?1.45+rand()*.8:mag>.94?.65+rand()*.55:.22+rand()*.38;
+   const tint=rand();
+   const alpha=.16+rand()*.58+(mag>.997?.2:0);
+   const color=tint>.91?'205,218,255':tint>.79?'255,225,190':'218,228,255';
+   ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);
+   ctx.fillStyle=`rgba(${color},${alpha})`;ctx.fill();
+   if(radius>1.45){
+    ctx.beginPath();ctx.arc(x,y,radius*3.8,0,Math.PI*2);
+    const halo=ctx.createRadialGradient(x,y,0,x,y,radius*3.8);
+    halo.addColorStop(0,`rgba(${color},.18)`);halo.addColorStop(1,`rgba(${color},0)`);
+    ctx.fillStyle=halo;ctx.fill();
+   }
+  }
 
-                    if (elementBottom > viewportTop && elementTop < viewportBottom) {
-                        $(this).addClass('visible');
-                    }
-                });
-            }
+  // A subdued star-rich galactic core glow, partially veiled by dust.
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);
+  const core=ctx.createRadialGradient(halfWidth*.29,0,0,halfWidth*.29,0,bandWidth*1.8);
+  core.addColorStop(0,'rgba(210,184,153,.16)');
+  core.addColorStop(.28,'rgba(148,142,145,.10)');
+  core.addColorStop(1,'rgba(120,135,165,0)');
+  ctx.fillStyle=core;ctx.fillRect(halfWidth*.29-bandWidth*2,-bandWidth*2,bandWidth*4,bandWidth*4);
+  ctx.restore();
 
-            $(window).scroll(checkFadeIn);
-            checkFadeIn(); // Check on page load
+  // Sparse foreground stars outside the Milky Way band.
+  for(let i=0;i<Math.round(w*h/5200);i++){
+   const x=rand()*w,y=rand()*h;
+   const r=.25+rand()*.6;
+   ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+   ctx.fillStyle=`rgba(206,220,255,${.12+rand()*.3})`;ctx.fill();
+  }
+  // Dark vignette maintains readable contrast for the portfolio content.
+  const vignette=ctx.createRadialGradient(w*.5,h*.42,Math.min(w,h)*.12,w*.5,h*.42,Math.max(w,h)*.78);
+  vignette.addColorStop(0,'rgba(2,4,9,.02)');
+  vignette.addColorStop(1,'rgba(1,3,7,.72)');
+  ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
+ }
+ window.addEventListener('resize',paint,{passive:true});
+ const hero=document.querySelector('.hero');
+ const orbit=document.querySelector('.solar-system');
+ const setFocus=on=>document.body.classList.toggle('galaxy-focus',on);
+ [hero,orbit].filter(Boolean).forEach(el=>{
+  el.addEventListener('pointerenter',()=>setFocus(true),{passive:true});
+  el.addEventListener('pointerleave',()=>setFocus(false),{passive:true});
+  el.addEventListener('focusin',()=>setFocus(true));
+  el.addEventListener('focusout',()=>setFocus(false));
+ });
+ // Move a soft radial light through the galaxy without moving the stars themselves.
+ let raf=0,px=-1,py=-1;
+ window.addEventListener('pointermove',e=>{
+  px=e.clientX;py=e.clientY;
+  if(raf)return;
+  raf=requestAnimationFrame(()=>{
+   canvas.style.maskImage=`radial-gradient(ellipse 390px 300px at ${px}px ${py}px, #000 0%, rgba(0,0,0,.78) 55%, #000 100%)`;
+   raf=0;
+  });
+ },{passive:true});
+ paint();
+})();
 
-            // Contact form submission
-            $('#contactForm').on('submit', function(e) {
-                e.preventDefault();
-                
-                // Get form data
-                const name = $('#name').val();
-                const email = $('#email').val();
-                const subject = $('#subject').val();
-                const message = $('#message').val();
-                
-                // Create mailto link
-                const mailtoLink = `mailto:sajidwadoo@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
-                
-                // Open email client
-                window.location.href = mailtoLink;
-                
-                // Show success message
-                alert('Opening your email client... Please send the message to get in touch!');
-                
-                // Reset form
-                this.reset();
-            });
 
-            // Add hover effects to cards
-            $('.project-card, .highlight-card, .impact-card').hover(
-                function() {
-                    $(this).css('transition', 'all 0.3s ease');
-                }
-            );
-        });
-    </script>
+// Earth-sky galaxy explorer: every selection is rendered as an observer on Earth would see it.
+(() => {
+ const canvas=document.getElementById('starfield');
+ const buttons=[...document.querySelectorAll('.galaxy-option')];
+ const current=document.getElementById('galaxy-current');
+ const note=document.getElementById('galaxy-note');
+ if(!canvas || !buttons.length)return;
+ const ctx=canvas.getContext('2d');
+ let selected='milkyway',w=0,h=0,dpr=1;
+ const configs={
+  milkyway:{label:'MILKY WAY',note:'The Milky Way as seen from Earth: a broad, structured band of stars and dark dust clouds.',seed:734921},
+  andromeda:{label:'ANDROMEDA · M31',note:'Andromeda appears from Earth as a small, softly glowing oval in the night sky · ~2.5 million light-years away.',seed:314159},
+  triangulum:{label:'TRIANGULUM · M33',note:'A faint, diffuse neighbouring spiral seen as a subtle patch of light · ~2.7 million light-years away.',seed:271828},
+  lmc:{label:'LARGE MAGELLANIC CLOUD',note:'The Large Magellanic Cloud appears as an irregular, cloud-like patch in the southern sky · ~163,000 light-years away.',seed:161803}
+ };
+ const randFrom=(seed)=>()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ function star(x,y,r,a,color){
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(${color},${a})`;ctx.fill();
+  if(r>1.25){
+   ctx.beginPath();ctx.arc(x,y,r*3.6,0,Math.PI*2);
+   const g=ctx.createRadialGradient(x,y,0,x,y,r*3.6);
+   g.addColorStop(0,`rgba(${color},.22)`);g.addColorStop(1,`rgba(${color},0)`);
+   ctx.fillStyle=g;ctx.fill();
+  }
+ }
+ function draw(){
+  const cfg=configs[selected];if(!cfg)return;
+  const rand=randFrom(cfg.seed);
+  dpr=Math.min(window.devicePixelRatio||1,2);w=window.innerWidth;h=window.innerHeight;
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+
+  // Full-frame deep sky: stars and very faint interstellar haze reach every edge.
+  const base=ctx.createLinearGradient(0,0,w,h);
+  base.addColorStop(0,'#050914');base.addColorStop(.48,'#030711');base.addColorStop(1,'#050914');
+  ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
+  const allSky=ctx.createRadialGradient(w*.48,h*.42,0,w*.48,h*.42,Math.max(w,h)*.85);
+  allSky.addColorStop(0,'rgba(54,69,105,.15)');
+  allSky.addColorStop(.42,'rgba(24,38,68,.10)');
+  allSky.addColorStop(1,'rgba(2,4,10,0)');
+  ctx.fillStyle=allSky;ctx.fillRect(0,0,w,h);
+
+  // Dense, varied foreground star field across the entire viewport.
+  const starCount=Math.round(Math.min(9000,Math.max(2600,w*h/145)));
+  for(let i=0;i<starCount;i++){
+   const x=rand()*w,y=rand()*h;
+   const mag=rand(),r=mag>.997?1.45+rand()*1.2:mag>.94?.65+rand()*.6:.18+rand()*.42;
+   const tint=rand(),color=tint>.92?'205,220,255':tint>.82?'255,226,194':'218,229,255';
+   star(x,y,r,.18+rand()*.55,color);
+  }
+
+  // Render the selected galaxy as a sky object, not as a face-on map.
+  if(selected==='milkyway'){
+   // Our own galaxy is seen from inside its disk: an immense diagonal arch/band.
+   ctx.save();ctx.translate(w*.51,h*.48);ctx.rotate(-.24);
+   const bandW=Math.max(95,h*.31),bandL=Math.max(w,h)*1.35;
+   const haze=ctx.createLinearGradient(0,-bandW,0,bandW);
+   haze.addColorStop(0,'rgba(100,125,170,0)');
+   haze.addColorStop(.25,'rgba(105,126,166,.10)');
+   haze.addColorStop(.5,'rgba(184,174,160,.19)');
+   haze.addColorStop(.73,'rgba(105,126,166,.10)');
+   haze.addColorStop(1,'rgba(100,125,170,0)');
+   ctx.fillStyle=haze;ctx.fillRect(-bandL/2,-bandW,bandL,bandW*2);
+   // Irregular dust lanes obscure the star cloud and create real galactic structure.
+   for(let lane=0;lane<8;lane++){
+    const y=(lane-3.5)*bandW*.19;
+    ctx.beginPath();
+    for(let k=0;k<=120;k++){
+     const x=-bandL/2+k/120*bandL;
+     const yy=y+Math.sin(k*.13+lane*1.7)*bandW*.035+Math.sin(k*.037+lane)*bandW*.025;
+     if(k===0)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);
+    }
+    ctx.lineWidth=bandW*(.018+rand()*.018);
+    ctx.strokeStyle='rgba(1,3,8,.42)';ctx.stroke();
+   }
+   // Galactic star concentration is strongest in the band; stars remain naturally varied.
+   const inBand=Math.round(Math.min(9500,Math.max(3000,w*h/100)));
+   for(let i=0;i<inBand;i++){
+    const x=(rand()-.5)*bandL;
+    const norm=(rand()*2-1);
+    const y=norm*bandW*(.5+rand()*.5);
+    const bulge=Math.exp(-Math.pow((x-bandL*.17)/(bandL*.16),2));
+    if(rand()>(.45+bulge*.42))continue;
+    const r=rand()>.992?1.1+rand()*1.1:.2+rand()*.48;
+    const col=rand()>.87?'255,220,184':'213,225,255';
+    star(w*.51+x*Math.cos(-.24)-y*Math.sin(-.24),
+         h*.48+x*Math.sin(-.24)+y*Math.cos(-.24),r,.16+rand()*.58,col);
+   }
+   // Warm central bulge, as seen looking toward the galactic centre.
+   const gx=bandL*.17,gy=0;
+   const core=ctx.createRadialGradient(gx,gy,0,gx,gy,bandW*.92);
+   core.addColorStop(0,'rgba(230,204,166,.28)');
+   core.addColorStop(.22,'rgba(184,164,151,.16)');
+   core.addColorStop(1,'rgba(100,120,160,0)');
+   ctx.fillStyle=core;ctx.fillRect(gx-bandW,gy-bandW,gx+bandW,bandW*2);
+   ctx.restore();
+  }else{
+   // Distant galaxies are tiny diffuse objects against the Earth night sky.
+   const cx=w*.67,cy=h*.39;
+   let rx,ry,rotation,coreColor,outerColor;
+   if(selected==='andromeda'){rx=Math.min(w,h)*.115;ry=rx*.34;rotation=-.32;coreColor='226,215,196';outerColor='151,169,211';}
+   else if(selected==='triangulum'){rx=Math.min(w,h)*.075;ry=rx*.48;rotation=.22;coreColor='203,211,190';outerColor='125,166,171';}
+   else {rx=Math.min(w,h)*.13;ry=rx*.66;rotation=-.48;coreColor='205,178,220';outerColor='147,127,188';}
+   ctx.save();ctx.translate(cx,cy);ctx.rotate(rotation);
+   // Faint halo and glow, deliberately small relative to the sky.
+   const halo=ctx.createRadialGradient(0,0,0,0,0,rx*2.7);
+   halo.addColorStop(0,`rgba(${outerColor},.20)`);
+   halo.addColorStop(.45,`rgba(${outerColor},.09)`);
+   halo.addColorStop(1,'rgba(100,120,170,0)');
+   ctx.fillStyle=halo;ctx.fillRect(-rx*2.8,-rx*2.8,rx*5.6,rx*5.6);
+   // Layered elliptical light gives the small telescopic appearance.
+   for(let i=7;i>=0;i--){
+    const f=1-i*.085;
+    ctx.beginPath();ctx.ellipse(0,0,rx*f,ry*f,0,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${i<3?coreColor:outerColor},${.025+i*.008})`;ctx.fill();
+   }
+   const nucleus=ctx.createRadialGradient(0,0,0,0,0,rx*.52);
+   nucleus.addColorStop(0,`rgba(${coreColor},.46)`);
+   nucleus.addColorStop(.3,`rgba(${coreColor},.19)`);
+   nucleus.addColorStop(1,'rgba(0,0,0,0)');
+   ctx.fillStyle=nucleus;ctx.fillRect(-rx*.6,-rx*.6,rx*1.2,rx*1.2);
+   // Subtle mottling / star-forming knots.
+   for(let i=0;i<160;i++){
+    const a=rand()*Math.PI*2,r=Math.sqrt(rand());
+    const x=Math.cos(a)*rx*r,y=Math.sin(a)*ry*r;
+    ctx.beginPath();ctx.arc(x,y,.25+rand()*.55,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${rand()>.5?coreColor:outerColor},${.08+rand()*.22})`;ctx.fill();
+   }
+   ctx.restore();
+   // A restrained horizon glow suggests an Earth-based observer without distracting from content.
+   const horizon=ctx.createLinearGradient(0,h*.78,0,h);
+   horizon.addColorStop(0,'rgba(8,17,30,0)');
+   horizon.addColorStop(1,'rgba(8,17,30,.25)');
+   ctx.fillStyle=horizon;ctx.fillRect(0,h*.78,w,h*.22);
+  }
+
+  // Soft vignetting preserves legibility while keeping the sky filled edge-to-edge.
+  const vignette=ctx.createRadialGradient(w*.5,h*.43,Math.min(w,h)*.16,w*.5,h*.43,Math.max(w,h)*.9);
+  vignette.addColorStop(0,'rgba(1,3,8,0)');
+  vignette.addColorStop(1,'rgba(1,3,8,.48)');
+  ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
+ }
+ function choose(name){
+  if(!configs[name])return;selected=name;
+  buttons.forEach(b=>{const active=b.dataset.galaxy===name;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  current.textContent=configs[name].label;note.textContent=configs[name].note;
+  document.body.dataset.galaxy=name;draw();
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.galaxy)));
+ window.addEventListener('resize',draw,{passive:true});
+ choose('milkyway');
+})();
+
+// Mission control: planets respond to hover, keyboard focus, clicks and scroll.
+(() => {
+ const system=document.querySelector('.solar-system');
+ if(!system)return;
+ const planets=[...system.querySelectorAll('.planet')];
+ const title=system.querySelector('.readout-title');
+ const detail=system.querySelector('.readout-detail');
+ const kicker=system.querySelector('.readout-kicker');
+ const defaultTitle='Explore my universe';
+ const defaultDetail='Hover, focus or select an orbiting capability.';
+ function activate(planet,selected=false){
+  planets.forEach(p=>p.classList.toggle('is-active',p===planet));
+  system.classList.toggle('has-selection',!!planet);
+  if(!planet){
+   title.textContent=defaultTitle;detail.textContent=defaultDetail;
+   kicker.textContent='MISSION CONTROL / SELECT A PLANET';return;
+  }
+  title.textContent=planet.dataset.title;
+  detail.textContent=planet.dataset.detail;
+  kicker.textContent=(selected?'TARGET LOCKED / ':'ORBIT IN FOCUS / ')+planet.dataset.planet.toUpperCase();
+ }
+ let hovered=null;
+ function updateHover(target){
+  const planet=target && target.closest ? target.closest('.planet') : null;
+  if(planet && system.contains(planet)){
+   hovered=planet;system.classList.add('is-hovering');activate(planet);
+  }else if(!system.contains(document.activeElement)){
+   hovered=null;system.classList.remove('is-hovering');activate(null);
+  }
+ }
+ // Delegation remains reliable even as orbital transforms animate.
+ system.addEventListener('pointermove',e=>{
+  const planet=document.elementFromPoint(e.clientX,e.clientY)?.closest('.planet');
+  if(planet && system.contains(planet) && planet!==hovered)updateHover(planet);
+  else if(!planet && hovered)updateHover(null);
+ },{passive:true});
+ system.addEventListener('pointerleave',()=>{
+  hovered=null;system.classList.remove('is-hovering');
+  if(!system.contains(document.activeElement))activate(null);
+ },{passive:true});
+ planets.forEach(planet=>{
+  planet.addEventListener('focus',()=>{system.classList.add('is-hovering');activate(planet)});
+  planet.addEventListener('blur',()=>{system.classList.remove('is-hovering');activate(null)});
+  planet.addEventListener('click',()=>activate(planet,true));
+ });
+ system.addEventListener('pointermove',e=>{
+  const r=system.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width;
+  const y=(e.clientY-r.top)/r.height;
+  system.style.setProperty('--pointer-x',(x*100)+'%');
+  system.style.setProperty('--pointer-y',(y*100)+'%');
+  system.style.setProperty('--tilt-x',((.5-y)*2.2).toFixed(2)+'deg');
+  system.style.setProperty('--tilt-y',((x-.5)*2.2).toFixed(2)+'deg');
+ },{passive:true});
+ system.addEventListener('pointerleave',()=>{
+  system.style.setProperty('--pointer-x','50%');system.style.setProperty('--pointer-y','45%');
+  system.style.setProperty('--tilt-x','0deg');system.style.setProperty('--tilt-y','0deg');
+ });
+ let ticking=false;
+ window.addEventListener('scroll',()=>{
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+   const rect=system.getBoundingClientRect();
+   const visible=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height)));
+   // Slightly increase orbital pace as the visitor moves through the page.
+   system.style.setProperty('--orbit-rate',(0.88+visible*.22).toFixed(2));
+   ticking=false;
+  });
+ },{passive:true});
+})();
+
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
 </body>
 </html>
